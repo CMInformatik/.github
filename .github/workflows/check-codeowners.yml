@@ -7,15 +7,19 @@ on:
       - edited
       - dismissed
 
+permissions: {}
+
 jobs:
   codeowners:
+    permissions:
+      pull-requests: write
     name: Check codeowners
     runs-on: ubuntu-latest
     steps:
       - name: Check codeowners approval
         id: cocheck
         env:
-          GITHUB_TOKEN: ${{ secrets.CMI_GITHUB_TOKEN }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
           PR: ${{ github.event.pull_request.number }}
         run: |
           function isApproved {
@@ -63,4 +67,4 @@ jobs:
           comment_tag: codeowner_checklist
           mode: recreate
           create_if_not_exists: true
-          GITHUB_TOKEN: ${{ secrets.CMI_GITHUBTOKEN_RW }}
+          GITHUB_TOKEN: ${{ secrets.GITHUB_TOKEN }}
